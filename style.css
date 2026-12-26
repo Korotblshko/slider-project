@@ -1,0 +1,342 @@
+@font-face {
+    font-family: "Yeseva One";
+    src: url("fonts/yeseva-one.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Nunito Sans";
+    src: url("fonts/nunito-sans.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #131313;
+}
+
+.slider {
+    --gold: #e3b873;
+    --muted: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-family: "Nunito Sans", sans-serif;
+    min-height: 783px;
+    padding: 107px 24px 124px;
+}
+
+/* Размеры и отступы основной сетки взяты из макета 1440 × 783. */
+.slider__container {
+    display: grid;
+    grid-template-columns: minmax(0, 442fr) minmax(0, 679fr);
+    grid-template-rows: 69.36px auto;
+    column-gap: 50px;
+    max-width: 1171px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.slider__links {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    max-width: 623px;
+    gap: 16px;
+}
+
+.slider__link {
+    display: block;
+    font: 400 14px/19.4px "Yeseva One", serif;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+    transition: color 0.15s;
+}
+
+.slider__link.is-active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+.slider__link:hover {
+    color: var(--gold);
+}
+
+.slider__info {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.slider__title {
+    position: relative;
+    margin: 0 0 34px;
+    height: 66px;
+    font: 400 27px/37.42px "Yeseva One", serif;
+    letter-spacing: -0.07em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.slider__title::after {
+    content: "";
+    position: absolute;
+    left: 161px;
+    top: 52px;
+    width: 92px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.slider__description {
+    font-size: 14px;
+    line-height: 26.73px;
+    margin: 0;
+    min-height: 86px;
+}
+
+.slider__details {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    grid-auto-rows: minmax(107px, auto);
+    margin: 42px 0 0;
+}
+
+.slider__detail dt {
+    font: 400 18px/22px "Yeseva One", serif;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.slider__detail dd {
+    font-size: 13px;
+    line-height: 21.28px;
+    margin: 0;
+    white-space: pre-line;
+}
+
+.slider__picture {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 679 / 482.38;
+    overflow: hidden;
+    box-shadow: 0 50px 30px rgba(0, 0, 0, 0.15);
+}
+
+.slider__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* У третьей фотографии в Figma задан более крупный масштаб и сдвиг. */
+.slider__image.is-cropped {
+    position: absolute;
+    width: 220.913%;
+    height: 186.575%;
+    max-width: none;
+    left: -62.003%;
+    top: -43.194%;
+    object-fit: fill;
+}
+
+.slider__controls {
+    position: absolute;
+    left: 1px;
+    top: 529.64px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.slider__arrow,
+.slider__dot {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    color: #fff;
+}
+
+.slider__arrow {
+    width: 41.46px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+}
+
+.slider__arrow-shape {
+    display: block;
+    width: 41px;
+    height: 13px;
+    position: relative;
+}
+
+.slider__arrow-shape::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 1.3px;
+    background: currentColor;
+}
+
+.slider__arrow-shape::after {
+    content: "";
+    position: absolute;
+    right: 1px;
+    top: 2px;
+    width: 9px;
+    height: 9px;
+    border-top: 1.3px solid currentColor;
+    border-right: 1.3px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.slider__arrow--prev .slider__arrow-shape {
+    transform: rotate(180deg);
+}
+
+.slider__dots {
+    display: flex;
+    align-items: center;
+    gap: 1.5px;
+}
+
+.slider__dot {
+    width: 25.6px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+}
+
+.slider__dot::before {
+    content: "";
+    display: block;
+    width: 9.57px;
+    height: 9.57px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.15s;
+}
+
+.slider__dot.is-active::before,
+.slider__dot:hover::before {
+    background: #fff;
+}
+
+.slider__arrow:hover {
+    color: var(--gold);
+}
+
+.slider :is(a, button):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* На узких экранах сохраняем все элементы и переносим их в одну колонку. */
+@media (max-width: 1100px) {
+    .slider__container {
+        column-gap: 30px;
+        grid-template-rows: auto auto;
+        row-gap: 35px;
+    }
+
+    .slider {
+        padding-top: 70px;
+    }
+
+    .slider__links {
+        flex-wrap: wrap;
+    }
+
+    .slider__details {
+        grid-template-columns: 45% minmax(0, 1fr);
+        column-gap: 12px;
+        grid-auto-rows: minmax(95px, auto);
+    }
+
+    .slider__controls {
+        position: static;
+        grid-column: 1;
+        grid-row: 3;
+    }
+}
+
+@media (max-width: 800px) {
+    .slider {
+        min-height: 100vh;
+        padding: 42px 20px 56px;
+    }
+
+    .slider__container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        max-width: 679px;
+        row-gap: 26px;
+    }
+
+    .slider__links,
+    .slider__info,
+    .slider__picture,
+    .slider__controls {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .slider__links {
+        gap: 10px 24px;
+        justify-content: flex-start;
+    }
+
+    .slider__link {
+        white-space: normal;
+    }
+
+    .slider__title {
+        margin-bottom: 24px;
+    }
+
+    .slider__description {
+        min-height: auto;
+    }
+
+    .slider__description br {
+        display: none;
+    }
+
+    .slider__details {
+        margin-top: 28px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        row-gap: 24px;
+    }
+
+    .slider__controls {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slider__link,
+    .slider__dot::before {
+        transition: none;
+    }
+}
